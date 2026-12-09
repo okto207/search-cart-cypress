@@ -1,7 +1,7 @@
 name: Sociolla E2E Automation (Search & Shopping Cart)
 
 on:
-  workflow_dispatch: # Hanya berjalan jika tombol "Run workflow" diklik manual
+  workflow_dispatch:
 
 jobs:
   cypress-e2e-run:
@@ -33,12 +33,4 @@ jobs:
         with:
           name: cypress-failure-screenshots
           path: cypress/screenshots
-          if-no-files-found: ignore
-
-      - name: 5. Unggah Video Rekaman Eksekusi
-        uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: cypress-execution-videos
-          path: cypress/videos
           if-no-files-found: ignore

@@ -1,13 +1,7 @@
 name: Sociolla E2E Automation (Search & Shopping Cart)
 
 on:
-  push:
-    branches: [ main, master ]
-  pull_request:
-    branches: [ main, master ]
-  schedule:
-    - cron: '0 19 * * *'
-  workflow_dispatch:
+  workflow_dispatch: # Hanya berjalan jika tombol "Run workflow" diklik manual
 
 jobs:
   cypress-e2e-run:

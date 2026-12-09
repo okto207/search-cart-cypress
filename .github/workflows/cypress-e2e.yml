@@ -1,0 +1,50 @@
+name: Sociolla E2E Automation (Search & Shopping Cart)
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  schedule:
+    - cron: '0 19 * * *'
+  workflow_dispatch:
+
+jobs:
+  cypress-e2e-run:
+    name: Run Search & Shopping Cart Specs
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Checkout Repositori
+        uses: actions/checkout@v4
+
+      - name: 2. Setup Environment Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: 3. Jalankan Pengujian Cypress (Search & Cart)
+        uses: cypress-io/github-action@v6
+        with:
+          browser: chrome
+          headed: true
+          spec: cypress/e2e/search.cy.js,cypress/e2e/shopping_cart.cy.js
+        env:
+          CYPRESS_baseUrl: https://www.sociolla.com
+
+      - name: 4. Unggah Screenshot Kegagalan
+        uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: cypress-failure-screenshots
+          path: cypress/screenshots
+          if-no-files-found: ignore
+
+      - name: 5. Unggah Video Rekaman Eksekusi
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cypress-execution-videos
+          path: cypress/videos
+          if-no-files-found: ignore
